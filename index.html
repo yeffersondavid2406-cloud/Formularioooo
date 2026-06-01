@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+    <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+    <div class="contenedor">
+        <div class="header-formulario">
+            <h2>Formulario</h2>
+            <div class="usuario-info">
+                <span id="usuario_logueado"></span>
+                <a href="../auth/logout.php" class="btn-logout">Cerrar Sesión</a>
+            </div>
+        </div>
+
+        <form id="Formulario" action="Datos.php" method="post">
+            <div id="mensaje-contenedor"></div>
+
+            <div class="grupo">
+                <label for="Nombre">Nombre</label>
+                <input type="text" id="Nombre" placeholder="Tu nombre" name="Nombre" required>
+            </div>
+
+            <div class="grupo">
+                <label for="Correo">Correo</label>
+                <input type="email" id="Correo" placeholder="tu@correo.com" name="Correo" required>
+            </div>
+
+            <div class="grupo">
+                <label for="Contrasena">Contraseña</label>
+                <input type="password" id="Contrasena" placeholder="••••••••" name="Contrasena" required>
+            </div>
+
+            <div class="grupo">
+                <label for="Edad">Edad</label>
+                <input type="number" id="Edad" placeholder="Tu edad" min="1" max="120" name="Edad" required>
+            </div>
+
+            <button type="submit">Enviar</button>
+
+            <p id="mensaje"></p>
+        </form>
+    </div>
+
+    <script src="../assets/js/script.js"></script>
+    <script>
+        // Verificar sesión
+        fetch('../auth/verificar_sesion.php')
+            .then(response => response.json())
+            .then(data => {
+                if (!data.logueado) {
+                    window.location.href = '../auth/login.php';
+                } else {
+                    document.getElementById('usuario_logueado').textContent = 'Bienvenido: ' + data.usuario;
+                }
+            })
+            .catch(error => {
+                console.error('Error al verificar sesión:', error);
+                window.location.href = '../auth/login.php';
+            });
+
+        // Mostrar mensajes de sesión si existen
+        const params = new URLSearchParams(window.location.search);
+        const mensajeContenedor = document.getElementById('mensaje-contenedor');
+        if (params.get('success')) {
+            mensajeContenedor.innerHTML = '<div class="mensaje success">' + decodeURIComponent(params.get('success')) + '</div>';
+        }
+        if (params.get('error')) {
+            mensajeContenedor.innerHTML = '<div class="mensaje error">' + decodeURIComponent(params.get('error')) + '</div>';
+        }
+    </script>
+</body>
+</html>
+

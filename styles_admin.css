@@ -1,0 +1,152 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: rgb(5, 222, 238);
+    padding: 20px;
+}
+
+.contenedor-admin {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.header-admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #02e1ff;
+}
+
+.header-admin h1 {
+    color: #02e1ff;
+    font-size: 32px;
+}
+
+.admin-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+}
+
+.admin-info span {
+    color: #555;
+}
+
+.btn-logout {
+    padding: 10px 20px;
+    background: #d32f2f;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-logout:hover {
+    background: #b71c1c;
+}
+
+.contenido-admin {
+    margin-top: 30px;
+}
+
+.contenido-admin h2 {
+    color: #02e1ff;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.tabla-datos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tabla-datos thead {
+    background: #02e1ff;
+    color: white;
+}
+
+.tabla-datos th {
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+}
+
+.tabla-datos td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.tabla-datos tbody tr:hover {
+    background: #f5f5f5;
+}
+
+.tabla-datos tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+.btn-eliminar {
+    padding: 6px 12px;
+    background: #d32f2f;
+    color: white;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 12px;
+    transition: background 0.3s ease;
+}
+
+.btn-eliminar:hover {
+    background: #b71c1c;
+}
+
+.sin-datos {
+    text-align: center;
+    color: #999;
+    padding: 40px 20px;
+    font-size: 16px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contenedor-admin {
+        padding: 20px;
+    }
+
+    .header-admin {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    .header-admin h1 {
+        font-size: 24px;
+    }
+
+    .admin-info {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .tabla-datos {
+        font-size: 12px;
+    }
+
+    .tabla-datos th,
+    .tabla-datos td {
+        padding: 8px 10px;
+    }
+}
